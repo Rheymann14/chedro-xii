@@ -83,7 +83,7 @@ class PageSeeder extends Seeder
             'citizens-charter' => [
                 "Citizen's Charter",
                 "The Citizen's Charter of CHED Regional Office XII, describing our frontline services and service standards.",
-                '<p>The Citizen’s Charter lists the frontline services of CHED Regional Office XII, their requirements, processing steps, fees, and processing times. An updated copy will be published here.</p>',
+                (string) file_get_contents(database_path('seeders/content/citizens-charter.html')),
             ],
             'transparency-seal' => [
                 'Transparency Seal',

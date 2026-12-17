@@ -2,6 +2,7 @@ import { Head } from '@inertiajs/react';
 import { PageHeader } from '@/components/public/page-header';
 import { SafeHtml } from '@/components/public/safe-html';
 import { formatDate } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { show } from '@/routes/pages';
 
 type Props = {
@@ -29,7 +30,14 @@ export default function StaticPage({ page }: Props) {
             />
 
             <div className="container-page py-8">
-                <article className="max-w-3xl space-y-8">
+                <article
+                    className={cn(
+                        'space-y-8',
+                        page.body?.includes('<table')
+                            ? 'max-w-5xl'
+                            : 'max-w-3xl',
+                    )}
+                >
                     <SafeHtml html={page.body} />
                     {page.updated_at && (
                         <p className="border-t pt-4 text-xs text-muted-foreground">

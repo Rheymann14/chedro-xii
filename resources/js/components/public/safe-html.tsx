@@ -21,10 +21,16 @@ export function SafeHtml({
         '<img loading="lazy" decoding="async"',
     );
 
+    const withScrollableTables = withLazyImages
+        .replace(/<table\b/gi, '<div class="table-scroll"><table')
+        .replace(/<\/table>/gi, '</table></div>');
+
     const clean =
         typeof window === 'undefined'
-            ? withLazyImages
-            : DOMPurify.sanitize(withLazyImages, { ADD_ATTR: ['target'] });
+            ? withScrollableTables
+            : DOMPurify.sanitize(withScrollableTables, {
+                  ADD_ATTR: ['target'],
+              });
 
     return (
         <div

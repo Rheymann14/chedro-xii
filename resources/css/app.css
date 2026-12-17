@@ -330,9 +330,17 @@
         @apply w-full border-collapse text-sm;
     }
 
+    .prose-content .table-scroll {
+        @apply overflow-x-auto;
+    }
+
     .prose-content th,
     .prose-content td {
-        @apply border px-3 py-2 text-left align-top;
+        @apply min-w-32 border px-3 py-2 text-left align-top;
+    }
+
+    .prose-content th {
+        @apply bg-muted font-semibold;
     }
 
     .prose-content hr {
