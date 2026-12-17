@@ -33,9 +33,7 @@ export default function StaticPage({ page }: Props) {
                 <article
                     className={cn(
                         'space-y-8',
-                        page.body?.includes('<table')
-                            ? 'max-w-5xl'
-                            : 'max-w-3xl',
+                        !page.body?.includes('<table') && 'max-w-3xl',
                     )}
                 >
                     <SafeHtml html={page.body} />

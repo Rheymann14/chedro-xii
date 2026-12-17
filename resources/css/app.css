@@ -298,6 +298,10 @@
         @apply mt-4;
     }
 
+    .prose-content > p {
+        @apply max-w-3xl;
+    }
+
     .prose-content h2 {
         @apply mt-8 text-xl font-semibold tracking-tight text-foreground;
     }
